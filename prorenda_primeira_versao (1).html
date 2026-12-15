@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ProRenda: ideias práticas para renda extra, pequenos negócios, inteligência artificial e organização financeira.">
+<meta name="theme-color" content="#102b3f">
+<title>ProRenda — Ideias práticas para fazer seu dinheiro crescer</title>
+<style>
+:root{--navy:#102b3f;--blue:#1d5875;--teal:#1f9b83;--mint:#e9f5f1;--cream:#faf9f5;--ink:#20313d;--muted:#62717a;--line:#e4e9e8;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:850;font-size:1.55rem;letter-spacing:-.06em;color:var(--navy);text-decoration:none}.logo span{color:var(--teal)}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.94rem;font-weight:650}nav a:hover{color:var(--teal)}
+.hero{background:linear-gradient(120deg,#102b3f,#1d5875);color:white;padding:76px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:38px;align-items:center}
+.eyebrow{color:#9ee1cf;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+h1{font-size:clamp(2.2rem,5vw,3.65rem);line-height:1.08;letter-spacing:-.045em;margin:13px 0 18px;max-width:740px}
+.hero p{font-size:1.12rem;color:#e0ebef;max-width:650px;margin:0 0 26px}
+.btn{display:inline-block;background:var(--teal);color:white;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:750;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}.hero-note{font-size:.83rem!important;color:#c5d7df!important;margin-top:14px!important}
+.hero-panel{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:24px}
+.hero-panel strong{font-size:1.05rem}.hero-panel ul{padding-left:20px;color:#e0ebef;margin-bottom:0}
+section{padding:58px 0}.section-head{margin-bottom:26px}.kicker{color:var(--teal);font-size:.76rem;font-weight:850;text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.03em;color:var(--navy);margin:7px 0 8px}
+.section-head p{color:var(--muted);margin:0;max-width:680px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{display:block;background:white;border:1px solid var(--line);border-radius:13px;padding:20px;text-decoration:none;transition:.18s}
+.category:hover{transform:translateY(-3px);border-color:#9acfc1;box-shadow:0 8px 22px #102b3f0d}
+.cat-icon{font-size:1.7rem}.category h3{font-size:1.02rem;margin:9px 0 4px;color:var(--navy)}.category p{font-size:.88rem;color:var(--muted);margin:0}
+.featured{background:#f0f5f3}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0;flex-wrap:wrap}
+input[type=search]{width:min(100%,360px);padding:12px 14px;border:1px solid #cbd7d4;border-radius:9px;background:white;font:inherit}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #cbd7d4;background:white;color:var(--muted);border-radius:99px;padding:8px 13px;font-weight:700;cursor:pointer}
+.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.article{background:white;border:1px solid var(--line);border-radius:14px;padding:21px;display:flex;flex-direction:column;min-height:250px}
+.article .tag{font-size:.74rem;color:var(--teal);font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+.article h3{color:var(--navy);font-size:1.15rem;line-height:1.3;margin:9px 0}
+.article p{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+.article a{margin-top:auto;color:var(--blue);font-weight:800;text-decoration:none}
+.article a:hover{text-decoration:underline}
+.empty{display:none;color:var(--muted);padding:18px 0}
+.path{background:white}
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.path-card{border-left:4px solid var(--teal);padding:4px 0 4px 17px}
+.path-card h3{color:var(--navy);margin:0 0 5px}.path-card p{color:var(--muted);margin:0;font-size:.92rem}
+.newsletter{background:var(--mint);border:1px solid #d4e9e1;border-radius:18px;padding:30px;display:flex;justify-content:space-between;gap:22px;align-items:center}
+.newsletter p{margin:5px 0 0;color:var(--muted)}
+footer{background:var(--navy);color:#d4e0e5;padding:32px 0;font-size:.88rem}
+footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#aee3d6}
+.disclaimer{max-width:800px;color:#b9c9d1;margin-top:12px;font-size:.8rem}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-panel{max-width:520px}.categories{grid-template-columns:repeat(2,1fr)}.articles{grid-template-columns:repeat(2,1fr)}.path-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.nav nav{gap:13px}.hero{padding:55px 0}.categories,.articles{grid-template-columns:1fr}.newsletter{align-items:flex-start;flex-direction:column}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#" aria-label="ProRenda início">Pro<span>Renda</span></a>
+  <nav aria-label="Navegação principal">
+   <a href="#categorias">Temas</a><a href="#conteudos">Conteúdos</a><a href="#comece">Por onde começar</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Conhecimento prático, sem promessas milagrosas</div>
+   <h1>Ideias para criar renda e cuidar melhor do seu dinheiro.</h1>
+   <p>Conteúdos simples sobre renda extra, pequenos negócios, inteligência artificial, vendas pela internet e educação financeira — para quem está começando.</p>
+   <a class="btn" href="#conteudos">Explorar conteúdos</a>
+   <p class="hero-note">Aprenda no seu ritmo. Teste com responsabilidade. Comece com o que você tem.</p>
+  </div>
+  <aside class="hero-panel">
+   <strong>O que você encontra aqui</strong>
+   <ul><li>Ideias realistas para começar pequeno</li><li>Guias de ferramentas digitais e IA</li><li>Noções de vendas e divulgação</li><li>Educação financeira para iniciantes</li></ul>
+  </aside>
+ </div>
+</section>
+
+<section id="categorias">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Explore por assunto</div><h2>Encontre um caminho para começar</h2><p>Escolha o tema mais próximo do seu momento. Você não precisa aprender tudo de uma vez.</p></div>
+  <div class="categories">
+   <a class="category" href="#conteudos" data-jump="renda"><div class="cat-icon">🏡</div><h3>Renda extra em casa</h3><p>Produtos, serviços e ideias para começar com estrutura simples.</p></a>
+   <a class="category" href="#conteudos" data-jump="ia"><div class="cat-icon">🤖</div><h3>Inteligência artificial</h3><p>Use ferramentas de IA para produzir, organizar e oferecer serviços.</p></a>
+   <a class="category" href="#conteudos" data-jump="vendas"><div class="cat-icon">📣</div><h3>Vendas digitais</h3><p>Conteúdo, divulgação, atendimento e vendas pela internet.</p></a>
+   <a class="category" href="#conteudos" data-jump="financas"><div class="cat-icon">📊</div><h3>Educação financeira</h3><p>Organização do dinheiro e conceitos básicos de investimentos.</p></a>
+  </div>
+ </div>
+</section>
+
+<section class="featured" id="conteudos">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Biblioteca ProRenda</div><h2>Conteúdo para sair da ideia e ir para a prática</h2><p>Esta é a primeira seleção de pautas. Os guias serão ampliados e revisados antes de receber recomendações específicas.</p></div>
+  <div class="toolbar">
+   <input id="search" type="search" placeholder="Buscar um assunto..." aria-label="Buscar conteúdo">
+   <div class="filters" aria-label="Filtrar conteúdos">
+    <button class="filter active" data-filter="todos">Todos</button>
+    <button class="filter" data-filter="renda">Renda extra</button>
+    <button class="filter" data-filter="ia">IA</button>
+    <button class="filter" data-filter="vendas">Vendas</button>
+    <button class="filter" data-filter="financas">Finanças</button>
+   </div>
+  </div>
+  <div class="articles" id="articles">
+   <article class="article" data-category="renda"><div class="tag">Renda extra</div><h3>Como calcular o preço de venda de bolos e doces</h3><p>Aprenda a levantar ingredientes, embalagem, gás, tempo de trabalho e margem antes de definir seu preço.</p><a href="mailto:contato@prorenda.com?subject=Quero%20o%20guia%20de%20precificacao">Solicitar pauta do guia →</a></article>
+   <article class="article" data-category="renda"><div class="tag">Renda extra</div><h3>Geladinho: o que calcular antes de começar</h3><p>Veja os pontos básicos: custo por unidade, armazenamento, validade, apresentação e teste de demanda.</p><a href="mailto:contato@prorenda.com?subject=Quero%20o%20guia%20de%20geladinho">Solicitar pauta do guia →</a></article>
+   <article class="article" data-category="ia"><div class="tag">Inteligência artificial</div><h3>5 tarefas de um pequeno negócio que a IA pode ajudar</h3><p>Ideias para rascunhar legendas, organizar perguntas frequentes, planejar conteúdo e estruturar controles simples.</p><a href="mailto:contato@prorenda.com?subject=Quero%20o%20guia%20de%20IA">Solicitar pauta do guia →</a></article>
+   <article class="article" data-category="ia"><div class="tag">Inteligência artificial</div><h3>Como escrever bons pedidos para ferramentas de IA</h3><p>Aprenda a explicar objetivo, público, contexto e formato para receber respostas mais úteis.</p><a href="mailto:contato@prorenda.com?subject=Quero%20o%20guia%20de%20prompts">Solicitar pauta do guia →</a></article>
+   <article class="article" data-category="vendas"><div class="tag">Vendas digitais</div><h3>Como divulgar um produto pelo Instagram sem anúncios</h3><p>Organize perfil, oferta, fotos, prova real, frequência e atendimento antes de pensar em tráfego pago.</p><a href="mailto:contato@prorenda.com?subject=Quero%20o%20guia%20de%20divulgacao">Solicitar pauta do guia →</a></article>
+   <article class="article" data-category="financas"><div class="tag">Educação financeira</div><h3>Antes de investir: organize seu ponto de partida</h3><p>Entenda orçamento, dívidas, reserva de emergência, objetivos e risco antes de escolher investimentos.</p><a href="mailto:contato@prorenda.com?subject=Quero%20o%20guia%20financeiro">Solicitar pauta do guia →</a></article>
+  </div>
+  <p class="empty" id="empty">Nenhum conteúdo encontrado. Tente outro termo.</p>
+ </div>
+</section>
+
+<section class="path" id="comece">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Um passo de cada vez</div><h2>Por onde começar?</h2><p>Um roteiro inicial para evitar gastar dinheiro antes de entender se a ideia tem procura.</p></div>
+  <div class="path-grid">
+   <div class="path-card"><h3>1. Escolha uma habilidade</h3><p>Pense no que você sabe fazer, no que consegue aprender e no problema que pode resolver para alguém.</p></div>
+   <div class="path-card"><h3>2. Teste em pequena escala</h3><p>Converse com possíveis clientes, calcule custos e faça um teste simples antes de comprar equipamentos ou anúncios.</p></div>
+   <div class="path-card"><h3>3. Registre os resultados</h3><p>Anote gastos, vendas, tempo e feedback. Use esses dados para decidir se vale continuar ou ajustar a oferta.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="newsletter">
+   <div><div class="kicker">Fale com o ProRenda</div><h2>Qual assunto você quer ver por aqui?</h2><p>Envie uma sugestão de pauta. Este formulário abre seu aplicativo de e-mail.</p></div>
+   <a class="btn" href="mailto:contato@prorenda.com?subject=Sugestao%20de%20conteudo%20ProRenda">Enviar sugestão</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap foot">
+  <div><strong>ProRenda</strong><div>Informação prática para decisões mais conscientes.</div></div>
+  <div>© 2026 ProRenda · Projeto em desenvolvimento</div>
+ </div>
+ <div class="wrap disclaimer">Aviso: os conteúdos têm finalidade educativa e não garantem ganhos. Resultados variam conforme esforço, custos, mercado e execução. Materiais sobre investimentos não constituem recomendação individual de compra ou venda. Antes de investir, avalie riscos e sua situação financeira.</div>
+</footer>
+<script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.article')];
+const filters = [...document.querySelectorAll('.filter')];
+const empty = document.getElementById('empty');
+let active = 'todos';
+function update(){
+ const q = search.value.trim().toLocaleLowerCase('pt-BR');
+ let shown = 0;
+ cards.forEach(card=>{
+  const matchesCategory = active === 'todos' || card.dataset.category === active;
+  const matchesText = card.innerText.toLocaleLowerCase('pt-BR').includes(q);
+  card.style.display = matchesCategory && matchesText ? 'flex' : 'none';
+  if(matchesCategory && matchesText) shown++;
+ });
+ empty.style.display = shown ? 'none' : 'block';
+}
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+ active = btn.dataset.filter;
+ filters.forEach(b=>b.classList.toggle('active',b===btn));
+ update();
+}));
+search.addEventListener('input',update);
+document.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',()=>{
+ active = link.dataset.jump;
+ filters.forEach(b=>b.classList.toggle('active',b.dataset.filter===active));
+ update();
+}));
+</script>
+</body>
+</html>
